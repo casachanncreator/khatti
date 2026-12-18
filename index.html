@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Khatti – Prototipe Aplikasi Belajar Menulis Arab</title>
+<meta name="claude:search" content="Prototipe interaktif aplikasi mobile Khatti untuk belajar menulis (kitabah) dan kosakata (mufradat) bahasa Arab. Ada 9 layar yang bisa diklik: menyusun huruf menjadi kata, menulis dengan jari, kartu kosakata alat tulis, umpan balik, progres, dan pengaturan aksesibilitas. Tampilan biru tua dan kuning ala aplikasi ponsel.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap">
+<style>
+:root{--n:#1f3a5f;--y:#f4a300;--bg:#fbf7f0;--cd:#fff;--ink:#1d1d1b;--mu:#545454;--lt:#e8eef6;--ln:#c9d1dc;--ok:#14672f;--no:#a3231b;--ar:26px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161f;--cd:#1a2330;--ink:#f1f1ee;--mu:#b4bcc7;--lt:#223045;--ln:#3a475a;--n:#8fb4e8;--ok:#6fd08c;--no:#ff9b92;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10161f;--cd:#1a2330;--ink:#f1f1ee;--mu:#b4bcc7;--lt:#223045;--ln:#3a475a;--n:#8fb4e8;--ok:#6fd08c;--no:#ff9b92;color-scheme:dark}
+:root.hc{--ink:#000;--mu:#000;--ln:#000}:root.hc[data-theme="dark"]{--ink:#fff;--mu:#fff;--ln:#fff}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,Arial,sans-serif}
+.ph{max-width:430px;margin:0 auto;min-height:100dvh}
+.s{display:none;padding-bottom:90px}.s.on{display:block}
+.top{background:var(--n);color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center;font-weight:700;font-size:18px}
+:root[data-theme="dark"] .top{color:#10161f}.top a{color:inherit;text-decoration:none;font-size:26px;min-width:32px}
+.b{padding:16px}.c{text-align:center}h2{font-size:17px;color:var(--n);margin:14px 0 8px}
+.ar{font-family:Amiri,"Noto Naskh Arabic","Traditional Arabic",serif;direction:rtl;font-size:var(--ar);line-height:2}
+.cd{background:var(--cd);border:1.5px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:12px}
+.btn{display:block;width:100%;min-height:48px;background:var(--n);color:#fff;border:0;border-radius:14px;padding:13px;font-size:16px;font-weight:700;text-align:center;text-decoration:none;margin-top:10px;cursor:pointer;font-family:inherit}
+:root[data-theme="dark"] .btn{color:#10161f}.btn.y{background:var(--y);color:#1d1d1b!important}.btn.o{background:transparent;color:var(--n)!important;border:2px solid var(--n)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g2 a{background:var(--lt);border:1.5px solid var(--n);border-radius:16px;padding:16px 12px;color:var(--ink);text-decoration:none;font-weight:700;min-height:84px}
+.g2 small,.cd small{display:block;font-weight:400;color:var(--mu);margin-top:3px}
+.hero{background:var(--n);color:#fff;border-radius:18px;padding:16px;margin-bottom:14px}:root[data-theme="dark"] .hero{color:#10161f}
+.bar{height:9px;background:#8883;border-radius:5px;margin-top:8px}.bar i{display:block;height:100%;background:var(--y);border-radius:5px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:52px;background:var(--cd);color:var(--ink);border:2px solid var(--ln);border-radius:14px;padding:10px 14px;margin-bottom:8px;cursor:pointer;font-size:15px;font-family:inherit;text-align:left}
+.opt.sel{border-color:var(--n);background:var(--lt)}
+.tile{display:inline-flex;align-items:center;justify-content:center;min-width:56px;min-height:56px;margin:4px;background:var(--cd);color:var(--ink);border:2px solid var(--n);border-radius:12px;cursor:pointer;padding:0 8px}
+.tile[disabled]{opacity:.3}.slot{min-height:84px;border:2px dashed var(--n);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:44px;margin:10px 0;background:var(--lt)}
+.big{font-size:56px;line-height:1.7;color:var(--n)}.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln);min-height:48px}
+.row input[type=checkbox]{width:26px;height:26px;accent-color:var(--n)}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:var(--cd);border-top:1px solid var(--ln);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav a{flex:1;text-align:center;padding:13px 4px;color:var(--mu);text-decoration:none;font-size:13px}nav a.on{color:var(--n);font-weight:700;border-top:3px solid var(--y)}
+.cv{position:relative;height:260px;border:2px solid var(--n);border-radius:14px;background:var(--cd);touch-action:none;overflow:hidden}.cv canvas{position:absolute;inset:0;width:100%;height:100%}
+.pr{height:12px;background:#8883;border-radius:6px;margin:4px 0 12px}.pr i{display:block;height:100%;background:var(--y);border-radius:6px}
+.st{display:flex;gap:8px}.st div{flex:1;background:var(--lt);border:1.5px solid var(--n);border-radius:14px;text-align:center;padding:10px 2px;font-size:12px}.st b{display:block;font-size:24px;color:var(--n)}
+.fb{border-width:2px}.fb.ok{border-color:var(--ok)}.fb.no{border-color:var(--no)}
+</style>
+</head>
+<body>
+<div class="ph">
+<section class="s on" id="welcome"><div class="b c"><div class="ar big hk" style="font-size:64px;margin-top:30px">خَطِّي</div><h1 style="margin:0;color:var(--n)">Khatti</h1><p style="color:var(--mu)">Belajar menulis kata Arab, huruf demi huruf.</p></div>
+<div class="b"><h2>Pilih levelmu</h2><button class="opt sel" onclick="pk(this)">Pemula <small>belum hafal bentuk huruf</small></button><button class="opt" onclick="pk(this)">Pemula+ <small>hafal huruf, belum lancar menyambung</small></button><button class="opt" onclick="pk(this)">Menengah <small>bisa menulis kata sederhana</small></button>
+<a class="btn y" href="#home">Mulai</a><p class="c" style="color:var(--mu);font-size:14px">Tanpa akun. Data tersimpan di perangkatmu. Kode kelas dari guru bersifat opsional.</p></div></section>
+
+<section class="s" id="home"><div class="top">Khatti<span style="flex:1"></span><a href="#access" aria-label="Pengaturan aksesibilitas">⚙</a></div><div class="b"><h2 style="margin-top:0">Assalamu’alaikum, Siti!</h2>
+<div class="hero"><small style="color:var(--y);font-weight:700">LANJUTKAN</small><div class="ar hk" style="text-align:right;font-size:34px">أَدَوَاتُ الْمَدْرَسَةِ</div>Unit 1 · Alat tulis<div class="bar"><i style="width:35%"></i></div></div>
+<div class="g2"><a href="#menu">Materi<small>Kartu kosakata</small></a><a href="#game">Susun Huruf<small>Rangkai kata</small></a><a href="#trace">Tulis Jari<small>Jiplak tulisan</small></a><a href="#profile">Progres<small>Kata dikuasai</small></a></div></div></section>
+
+<section class="s" id="menu"><div class="top"><a href="#home" aria-label="Kembali">‹</a>Menu Materi</div><div class="b">
+<a class="cd" href="#learn" style="display:block;color:inherit;text-decoration:none"><small style="color:var(--n);font-weight:700">UNIT 1 · 6 KATA</small><div class="ar hk" style="font-size:26px;text-align:right;line-height:1.5">أَدَوَاتُ الْمَدْرَسَةِ</div><b>Alat tulis</b></a>
+<div class="cd" style="opacity:.75"><small><b>UNIT 2</b> · Terkunci</small><div class="ar hk" style="font-size:26px;text-align:right;line-height:1.5">الْأُسْرَةُ</div><b>Keluarga</b></div>
+<div class="cd" style="opacity:.75"><small><b>UNIT 3</b> · Terkunci</small><div class="ar hk" style="font-size:26px;text-align:right;line-height:1.5">الْبَيْتُ</div><b>Rumah</b></div>
+<p style="color:var(--mu);font-size:14px">Unit berikutnya terbuka setelah unit sebelumnya mencapai skor 70.</p></div></section>
+
+<section class="s" id="learn"><div class="top"><a href="#menu" aria-label="Kembali">‹</a>Kartu Kosakata</div><div class="b"><small id="ln" style="color:var(--mu)"></small>
+<div class="cd c"><div class="ar big hk" id="lw"></div><b id="lm" style="font-size:20px"></b>
+<div class="ar" id="lj" style="font-size:34px;color:var(--mu);line-height:1.6"></div><small>Tulisan tanpa harakat dan huruf yang menyusunnya</small><div id="ll" style="margin-top:6px;font-size:14px"></div></div>
+<button class="btn o" onclick="say()">▶ Dengarkan</button>
+<div style="display:flex;gap:10px"><button class="btn o" onclick="nl(-1)">‹ Sebelumnya</button><button class="btn o" onclick="nl(1)">Berikutnya ›</button></div>
+<a class="btn y" href="#game">Latihan Susun Huruf</a></div></section>
+
+<section class="s" id="game"><div class="top"><a href="#home" aria-label="Kembali">‹</a>Susun Huruf</div><div class="b"><small id="gn" style="color:var(--mu)"></small><h2>Susun huruf menjadi kata untuk:</h2>
+<div class="cd c"><b id="gm" style="font-size:24px"></b></div>
+<div class="slot ar" id="gs" aria-live="polite"></div><div class="c" id="gt"></div>
+<div style="display:flex;gap:10px"><button class="btn o" onclick="gundo()">Hapus</button><button class="btn" onclick="gcheck()">Periksa</button></div>
+<p style="color:var(--mu);font-size:14px">Ketuk huruf sesuai urutan. Tidak ada batas waktu.</p></div></section>
+
+<section class="s" id="trace"><div class="top"><a href="#home" aria-label="Kembali">‹</a>Tulis Jari</div><div class="b"><h2 style="margin-top:0">Jiplak kata ini dengan jari:</h2><b id="tm"></b>
+<div class="cv" id="cv"><canvas id="cg"></canvas><canvas id="cs"></canvas></div>
+<div style="display:flex;gap:10px"><button class="btn o" onclick="tclr()">Hapus</button><button class="btn" onclick="tchk()">Periksa</button></div>
+<button class="btn o" onclick="tnext()">Kata lain</button></div></section>
+
+<section class="s" id="result"><div class="top"><a href="#home" aria-label="Beranda">‹</a>Umpan Balik</div><div class="b c"><div class="cd fb" id="rb"><div id="rs" style="font-size:44px;font-weight:700"></div><div id="rt" style="font-weight:700"></div></div>
+<div class="ar" id="rm" style="font-size:38px;color:var(--n)"></div><div class="cd" style="text-align:left"><b>Kata yang benar</b><div class="ar hk" id="rw" style="text-align:right;font-size:36px"></div><div id="rh"></div></div>
+<button class="btn" id="rn">Lanjut</button><a class="btn o" href="#profile">Lihat progres</a></div></section>
+
+<section class="s" id="profile"><div class="top">Profil dan Progres</div><div class="b c"><div style="width:76px;height:76px;border-radius:50%;background:var(--y);margin:0 auto 8px;font-size:34px;line-height:76px;font-weight:700;color:#1d1d1b">S</div><b>Siti</b><br><small style="color:var(--mu)">Level Pemula · 5 hari beruntun</small>
+<div class="st" style="margin:16px 0"><div><b id="pm">0</b>Kata dikuasai</div><div><b id="pt">0</b>Latihan menulis</div><div><b>5</b>Hari beruntun</div></div>
+<div style="text-align:left"><h2>Progres unit</h2>Unit 1<div class="pr"><i id="pb" style="width:0"></i></div>Unit 2<div class="pr"><i style="width:0"></i></div><h2>Perlu diulang</h2><div id="pw" style="color:var(--mu)">Belum ada.</div></div></div></section>
+
+<section class="s" id="access"><div class="top"><a href="#home" aria-label="Kembali">‹</a>Aksesibilitas</div><div class="b"><h2 style="margin-top:0">Ukuran huruf Arab</h2><div class="cd ar c hk" style="font-weight:700">خَطِّي</div>
+<input type="range" id="fs" min="20" max="48" value="26" style="width:100%;accent-color:var(--n)" aria-label="Ukuran huruf Arab">
+<label class="row"><span>Kontras tinggi</span><input type="checkbox" id="hc"></label><label class="row"><span>Mode gelap</span><input type="checkbox" id="dk"></label><label class="row"><span>Tampilkan harakat</span><input type="checkbox" id="hk" checked></label><label class="row"><span>Suara otomatis pada kartu</span><input type="checkbox" id="au"></label><label class="row"><span>Kurangi animasi</span><input type="checkbox" checked></label>
+<p style="color:var(--mu);font-size:14px">Semua tombol berlabel untuk pembaca layar. Tidak ada batas waktu dan tidak ada efek berkedip.</p></div></section>
+
+<nav><a href="#home" data-n="home">Beranda</a><a href="#menu" data-n="menu">Materi</a><a href="#game" data-n="game">Latihan</a><a href="#profile" data-n="profile">Profil</a></nav>
+</div>
+<script>
+var W=[["قَلَمٌ","pulpen","قلم"],["كِتَابٌ","buku","كتاب"],["دَفْتَرٌ","buku tulis","دفتر"],["مِسْطَرَةٌ","penggaris","مسطرة"],["مِمْحَاةٌ","penghapus","ممحاة"],["حَقِيبَةٌ","tas","حقيبة"]];
+var R=document.documentElement,ids=["welcome","home","menu","learn","game","trace","result","profile","access"],li=0,gi=0,sel=[],mast={},nT=0,wrong={},nxt=null,ti=0,hkOn=true;
+function $(i){return document.getElementById(i)}
+function strip(s){return s.replace(/[\u064B-\u0652\u0670]/g,"")}
+function H(s){return hkOn?s:strip(s)}
+function go(){var h=(location.hash||"#welcome").slice(1);if(ids.indexOf(h)<0)h="welcome";ids.forEach(function(i){$(i).classList.toggle("on",i===h)});
+document.querySelector("nav").style.display=h==="welcome"?"none":"flex";
+var m={learn:"menu",result:"game",trace:"game",access:"home"}[h]||h;document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.dataset.n===m)});
+if(h==="learn")rl();if(h==="game")rg();if(h==="trace")rt();if(h==="profile")rp();window.scrollTo(0,0)}
+addEventListener("hashchange",go);
+function pk(b){document.querySelectorAll("#welcome .opt").forEach(function(x){x.classList.remove("sel")});b.classList.add("sel")}
+function rl(){var w=W[li];$("ln").textContent="Kata "+(li+1)+" dari "+W.length;$("lw").textContent=H(w[0]);$("lm").textContent=w[1];$("lj").textContent=w[2];$("ll").textContent=w[2].split("").join("  +  ");if($("au").checked)say()}
+function nl(d){li=(li+d+W.length)%W.length;rl()}
+function say(){try{var u=new SpeechSynthesisUtterance(W[li][0]);u.lang="ar-SA";u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var order=[],tiles=[];
+function rg(){if(!order.length)order=shuf(W.map(function(_,i){return i}));var w=W[order[gi]];sel=[];$("gn").textContent="Soal "+(gi+1)+" dari "+W.length;$("gm").textContent=w[1];
+tiles=shuf(w[2].split("").map(function(c,i){return{c:c,u:false}}));dg()}
+function dg(){$("gs").textContent=sel.map(function(t){return t.c}).join("");var box=$("gt");box.innerHTML="";tiles.forEach(function(t){var b=document.createElement("button");b.className="tile ar";b.textContent=t.c;b.disabled=t.u;b.setAttribute("aria-label","huruf "+t.c);b.onclick=function(){t.u=true;sel.push(t);dg()};box.appendChild(b)})}
+function gundo(){var t=sel.pop();if(t){t.u=false;dg()}}
+function gcheck(){var w=W[order[gi]];if(sel.length<w[2].length)return;var ok=sel.map(function(t){return t.c}).join("")===w[2];
+if(ok)mast[w[0]]=1;else wrong[w[0]]=1;
+res(ok,ok?100:0,w,ok?"Urutan hurufnya tepat.":"Urutan huruf yang benar: "+w[2].split("").join(" "),function(){gi++;if(gi>=W.length){gi=0;order=[];location.hash="#profile"}else location.hash="#game"},gi>=W.length-1?"Lihat progres":"Soal berikutnya")}
+function res(ok,sc,w,tip,fn,lab){$("rs").textContent=sc+" / 100";$("rs").style.color=ok?"var(--ok)":"var(--no)";$("rt").textContent=ok?"✓ Benar":"✗ Belum tepat";$("rb").className="cd fb "+(ok?"ok":"no");
+$("rm").textContent=ok?"أَحْسَنْتَ!":"حَاوِلْ مَرَّةً أُخْرَى";$("rw").textContent=H(w[0]);$("rh").textContent=w[1]+". "+tip;$("rn").textContent=lab;nxt=fn;location.hash="#result"}
+$("rn").onclick=function(){if(nxt)nxt()};
+var cg,cs,gx,sx,draw=false,gm=null;
+function rt(){var w=W[ti];$("tm").textContent=w[1];var cv=$("cv"),r=cv.getBoundingClientRect();cg=$("cg");cs=$("cs");cg.width=cs.width=r.width;cg.height=cs.height=r.height;gx=cg.getContext("2d");sx=cs.getContext("2d");
+var fz=Math.min(r.height*.7,r.width/(w[2].length*.62));gx.font="700 "+fz+"px Amiri,serif";gx.textAlign="center";gx.textBaseline="middle";gx.direction="rtl";gx.fillStyle="rgba(120,130,150,.4)";gx.fillText(w[2],r.width/2,r.height/2);
+gm=gx.getImageData(0,0,cg.width,cg.height).data;sx.lineWidth=18;sx.lineCap=sx.lineJoin="round";sx.strokeStyle=getComputedStyle(R).getPropertyValue("--n")||"#1f3a5f"}
+function pos(e){var r=cs.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+$("cv").addEventListener("pointerdown",function(e){draw=true;var p=pos(e);sx.beginPath();sx.moveTo(p[0],p[1]);sx.lineTo(p[0]+.1,p[1]+.1);sx.stroke()});
+$("cv").addEventListener("pointermove",function(e){if(!draw)return;var p=pos(e);sx.lineTo(p[0],p[1]);sx.stroke()});
+addEventListener("pointerup",function(){draw=false});
+function tclr(){sx.clearRect(0,0,cs.width,cs.height)}
+function tchk(){var d=sx.getImageData(0,0,cs.width,cs.height).data,g=0,c=0,x=0;for(var i=3;i<gm.length;i+=4){if(gm[i]>20){g++;if(d[i]>20)c++}else if(d[i]>20)x++}
+var cov=g?c/g:0,pen=g?x/g:0,sc=Math.max(0,Math.min(100,Math.round((cov-pen*.25)*100*1.15)));var w=W[ti],ok=sc>=60;if(ok)mast[w[0]]=1;else wrong[w[0]]=1;nT++;
+res(ok,sc,w,ok?"Jiplakanmu menutupi bentuk huruf dengan baik.":"Coba jiplak lebih rapat mengikuti bentuk huruf.",function(){location.hash="#trace"},"Tulis lagi")}
+function tnext(){ti=(ti+1)%W.length;rt()}
+function rp(){var n=Object.keys(mast).length;$("pm").textContent=n;$("pt").textContent=nT;$("pb").style.width=Math.round(n/W.length*100)+"%";var k=Object.keys(wrong).filter(function(x){return!mast[x]});$("pw").textContent=k.length?k.map(H).join("  ،  "):"Belum ada."}
+$("fs").oninput=function(e){R.style.setProperty("--ar",e.target.value+"px")};
+$("hc").onchange=function(e){R.classList.toggle("hc",e.target.checked)};
+$("dk").onchange=function(e){R.dataset.theme=e.target.checked?"dark":"light"};
+$("hk").onchange=function(e){hkOn=e.target.checked;document.querySelectorAll(".hk").forEach(function(el){if(!el.dataset.o)el.dataset.o=el.textContent;el.textContent=H(el.dataset.o)});rl()};
+go();
+</script>
+</body>
+</html>
